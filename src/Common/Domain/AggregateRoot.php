@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Ordering\Common\Domain;
+namespace App\Common\Domain;
 
 interface AggregateRoot
 {

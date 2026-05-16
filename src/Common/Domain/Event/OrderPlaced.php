@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Ordering\Common\Domain\Event;
+namespace App\Common\Domain\Event;
 
-use App\Ordering\Common\Domain\DomainEvent;
-use App\Ordering\Common\Domain\Value\CustomerId;
-use App\Ordering\Common\Domain\Value\OrderId;
+use App\Common\Domain\DomainEvent;
+use App\Common\Domain\Value\CustomerId;
+use App\Common\Domain\Value\OrderId;
 
 final readonly class OrderPlaced implements DomainEvent
 {

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Ordering\Domain;
 
-use App\Ordering\Common\Domain\Event\OrderPlaced;
-use App\Ordering\Common\Domain\Value\CustomerId;
-use App\Ordering\Common\Domain\Value\OrderId;
+use App\Common\Domain\Event\OrderPlaced;
+use App\Common\Domain\Value\CustomerId;
+use App\Common\Domain\Value\OrderId;
 use App\Ordering\Domain\Order;
 use App\Ordering\Domain\OrderStatus;
 use App\Ordering\Domain\Value\OrderItem;
