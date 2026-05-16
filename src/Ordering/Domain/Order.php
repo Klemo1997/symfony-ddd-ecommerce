@@ -6,9 +6,9 @@ namespace App\Ordering\Domain;
 
 use App\Ordering\Common\Domain\AggregateRoot;
 use App\Ordering\Common\Domain\DomainEvent;
+use App\Ordering\Common\Domain\Event\OrderPlaced;
 use App\Ordering\Common\Domain\Value\CustomerId;
 use App\Ordering\Common\Domain\Value\OrderId;
-use App\Ordering\Domain\Event\OrderPlaced;
 use App\Ordering\Domain\Value\OrderItem;
 use DateTimeImmutable;
 use DomainException;

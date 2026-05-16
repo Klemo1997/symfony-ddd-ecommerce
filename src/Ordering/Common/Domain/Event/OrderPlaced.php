@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Ordering\Domain\Event;
+namespace App\Ordering\Common\Domain\Event;
 
 use App\Ordering\Common\Domain\DomainEvent;
 use App\Ordering\Common\Domain\Value\CustomerId;
