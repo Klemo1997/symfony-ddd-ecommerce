@@ -7,6 +7,7 @@ namespace App\Common\Domain\Event;
 use App\Common\Domain\DomainEvent;
 use App\Common\Domain\Value\CustomerId;
 use App\Common\Domain\Value\OrderId;
+use Override;
 
 final readonly class OrderPlaced implements DomainEvent
 {
@@ -21,6 +22,7 @@ final readonly class OrderPlaced implements DomainEvent
         assert(array_all($items, fn ($item) => $this->assertItemIsValid($item)));
     }
 
+    #[Override]
     public static function eventName(): string
     {
         return 'ordering.order_placed';

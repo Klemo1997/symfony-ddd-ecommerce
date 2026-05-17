@@ -12,7 +12,7 @@ use App\Common\Domain\Value\OrderId;
 use App\Ordering\Domain\Value\OrderItem;
 use DateTimeImmutable;
 use DomainException;
-use Ramsey\Uuid\Uuid;
+use Override;
 
 final class Order implements AggregateRoot
 {
@@ -32,6 +32,7 @@ final class Order implements AggregateRoot
     }
 
     public static function place(
+        OrderId $id,
         array $items,
         CustomerId $customerId,
         string $currency,
@@ -41,8 +42,6 @@ final class Order implements AggregateRoot
         if ($items === []) {
             throw new DomainException('Cannot place an order with no items');
         }
-
-        $id = OrderId::fromString(Uuid::uuid4()->toString());
 
         $order = new self($id, OrderStatus::PLACED, $items, $customerId, $currency, $placedAt);
         $order->recordThat(
@@ -61,6 +60,7 @@ final class Order implements AggregateRoot
         $this->recordedEvents[] = $event;
     }
 
+    #[Override]
     public function releaseEvents(): array
     {
         $events = $this->recordedEvents;
