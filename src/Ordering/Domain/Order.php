@@ -68,6 +68,15 @@ final class Order implements AggregateRoot
         return $events;
     }
 
+    public function totalAmount(): int
+    {
+        return array_map(
+            static fn (OrderItem $item) => $item->getQuantity() * $item->getUnitPrice(),
+            $this->items,
+        )
+        |> array_sum(...);
+    }
+
     // For infrastructure and testing purposes
 
     public function getId(): OrderId

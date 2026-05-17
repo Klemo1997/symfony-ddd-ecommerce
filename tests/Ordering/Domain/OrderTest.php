@@ -37,6 +37,16 @@ final class OrderTest extends TestCase
         self::assertEquals([$expectedEvent], $order->releaseEvents());
     }
 
+    public function testTotalAmountSumsItemQuantitiesAndPrices(): void
+    {
+        $order = $this->placeOrderWithItems([
+            new OrderItem('CHAIR-123', 2, 25),
+            new OrderItem('TABLE-456', 1, 100),
+        ]);
+
+        self::assertSame(150, $order->totalAmount());
+    }
+
     /**
      * @param OrderItem[] $items
      */
