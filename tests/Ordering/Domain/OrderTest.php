@@ -6,7 +6,6 @@ namespace App\Tests\Ordering\Domain;
 
 use App\Common\Domain\Event\OrderPlaced;
 use App\Common\Domain\Value\CustomerId;
-use App\Common\Domain\Value\OrderId;
 use App\Ordering\Domain\Order;
 use App\Ordering\Domain\OrderStatus;
 use App\Ordering\Domain\Value\OrderItem;
@@ -16,7 +15,6 @@ use PHPUnit\Framework\TestCase;
 
 final class OrderTest extends TestCase
 {
-    private const string ORDER_ID = '162346d5-4988-49f5-af81-55eccd5e5d5c';
     private const string CUSTOMER_ID = '5fb45dec-7c8a-4771-80cc-cdd43dcbbe85';
     private const string CURRENCY = 'EUR';
 
@@ -32,7 +30,7 @@ final class OrderTest extends TestCase
 
         self::assertSame(OrderStatus::PLACED, $order->getStatus());
 
-        $expectedEvent = new OrderPlaced(OrderId::fromString(self::ORDER_ID), CustomerId::fromString(self::CUSTOMER_ID), [['sku' => 'CHAIR-123', 'quantity' => 1, 'unitPrice' => 25.00]]);
+        $expectedEvent = new OrderPlaced($order->getId(), CustomerId::fromString(self::CUSTOMER_ID), [['sku' => 'CHAIR-123', 'quantity' => 1, 'unitPrice' => 25.00]]);
 
         self::assertEquals([$expectedEvent], $order->releaseEvents());
     }
@@ -43,7 +41,6 @@ final class OrderTest extends TestCase
     public function placeOrderWithItems(array $items): Order
     {
         return Order::place(
-            OrderId::fromString(self::ORDER_ID),
             $items,
             CustomerId::fromString(self::CUSTOMER_ID),
             self::CURRENCY,
